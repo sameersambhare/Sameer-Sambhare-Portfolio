@@ -7,6 +7,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import GSAP1 from "./components/GSAP1";
 import GSAP2 from "./components/GSAP2";
+import GSAP3 from "./components/GSAP3";
 function App() {
   return (
     <BrowserRouter>
@@ -16,6 +17,7 @@ function App() {
           <Route path="/" />
         </Routes>
         <Landing />
+        {/* <GSAP3/> */}
         {/* <GSAP2/> */}
         {/* <GSAP1/> */}
         <About />
