@@ -1,9 +1,8 @@
-import React from "react";
-
+import React, { useEffect } from "react";
 const Landing = () => {
   return (
     <div className="landing w-full h-screen bg-zinc-950 text-white mt-[60px]">
-      <h1 className=" font-['Neue_Montreal'] text-[8vw] tracking-tighter">
+      <h1 className="headName font-['Neue_Montreal'] text-[8vw] tracking-tighter">
         Sameer Sambhare
       </h1>
       <h3 className="text-[2.5vw]">

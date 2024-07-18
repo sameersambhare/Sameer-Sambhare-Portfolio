@@ -4,7 +4,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Landing from "./components/Landing";
 import About from "./components/About";
 import Contact from "./components/Contact";
-import Footer from './components/Footer'
+import Footer from "./components/Footer";
+import GSAP1 from "./components/GSAP1";
+import GSAP2 from "./components/GSAP2";
 function App() {
   return (
     <BrowserRouter>
@@ -14,9 +16,11 @@ function App() {
           <Route path="/" />
         </Routes>
         <Landing />
+        {/* <GSAP2/> */}
+        {/* <GSAP1/> */}
         <About />
         <Contact />
-        <Footer/>
+        <Footer />
       </div>
     </BrowserRouter>
   );
