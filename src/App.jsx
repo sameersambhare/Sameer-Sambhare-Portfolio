@@ -10,7 +10,7 @@ function App() {
   const locomotiveScroll = new LocomotiveScroll();
   return (
     <BrowserRouter>
-      <div className="app w-full min-h-screen relative text-white">
+      <div className="app w-full min-h-screen relative">
         <Navbar />
         <div className="mt-[60px]"></div>
         <Routes>
