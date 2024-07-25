@@ -1,7 +1,6 @@
 const navMenu = [
   { id: "Contact", url: "/contact" },
-  { id: "Resume", url: "/resume" },
-  { id: "Work", url: "/work" },
+  { id: "Projects", url: "/projects" },
   { id: "Home", url: "/" },
 ];
 

@@ -1,29 +1,25 @@
 import React, { useState } from "react";
 import Navbar from "./components/Navbar";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Landing from "./components/Landing";
-import About from "./components/About";
+import LocomotiveScroll from "locomotive-scroll";
+import Home from "./components/Home";
+import Projects from "./components/Projects";
 import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import GSAP1 from "./components/GSAP1";
-import GSAP2 from "./components/GSAP2";
-import GSAP3 from "./components/GSAP3";
+
 function App() {
+  const locomotiveScroll = new LocomotiveScroll();
   return (
     <BrowserRouter>
-      <div className={`app w-full h-screen relative text-white`}>
+      <div className="app w-full min-h-screen relative text-white">
         <Navbar />
+        <div className="mt-[60px]"></div>
         <Routes>
-          <Route path="/" />
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/contact" element={<Contact />} />
         </Routes>
-        <Landing />
-        {/* <GSAP3/> */}
-        {/* <GSAP2/> */}
-        {/* <GSAP1/> */}
-        <About />
-        <Contact />
-        <Footer />
       </div>
+
     </BrowserRouter>
   );
 }

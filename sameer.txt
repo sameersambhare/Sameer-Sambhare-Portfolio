@@ -13,9 +13,10 @@ slideshow with images ease out
 infinite scroller 
 marque 
 scroll reveal animation
-textfill animation on scroll
 3d model 
 one game
 go to top button
 image scale eefect
 stagger text reveal
+
+string in landing page and 3d model also
