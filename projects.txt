@@ -1,0 +1,101 @@
+import React, { useRef, useState, useEffect } from 'react';
+import gsap from 'gsap';
+import img1 from '../assets/img1.jpg';
+import img2 from '../assets/img2.jpg';
+import img3 from '../assets/img3.jpg';
+import img4 from '../assets/img1.jpg';
+import projectBanner from '../assets/projectBanner.png';
+
+const Projects = () => {
+  const projectList = [
+    { id: "Vista Hi Reff Designs", image: img1 },
+    { id: "Occhi Designs", image: img2 },
+    { id: "Ecommerce Website", image: img3 },
+    { id: "Proficiency Excellence Analyzer", image: img4 },
+  ];
+
+  const projectsRef = useRef(null);
+  const previewRef = useRef(null);
+  const previewImgRef = useRef(null);
+  const [isInside, setIsInside] = useState(false);
+
+  const bgPositionsArray = {
+    "Vista Hi Reff Designs": "0 0",
+    "Occhi Designs": "0 35%",
+    "Ecommerce Website": "0 61%",
+    "Proficiency Excellence Analyzer": "0 100%",
+  };
+
+  const scalePreview = (e) => {
+    const mouseInside = isMouseInsideContainer(e);
+    if (mouseInside !== isInside) {
+      setIsInside(mouseInside);
+      gsap.to(previewRef.current, { scale: mouseInside ? 1 : 0, duration: 0.3 });
+    }
+  };
+
+  const movePreview = (e) => {
+    const previewRect = previewRef.current.getBoundingClientRect();
+    previewRef.current.style.left = `${e.pageX - previewRect.width / 2}px`;
+    previewRef.current.style.top = `${e.pageY - previewRect.height / 2}px`;
+  };
+
+  const movePreviewImg = (projectId) => {
+    gsap.to(previewImgRef.current, { backgroundPosition: bgPositionsArray[projectId] || "0 0", duration: 0.4 });
+  };
+
+  const isMouseInsideContainer = (e) => {
+    const containerRect = projectsRef.current.getBoundingClientRect();
+    return (
+      e.pageX >= containerRect.left &&
+      e.pageX <= containerRect.right &&
+      e.pageY >= containerRect.top &&
+      e.pageY <= containerRect.bottom
+    );
+  };
+
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      scalePreview(e);
+      movePreview(e);
+    };
+
+    document.addEventListener("mousemove", handleMouseMove);
+
+    const projectsChildren = Array.from(projectsRef.current.children);
+    projectsChildren.forEach((project) => {
+      project.addEventListener("mousemove", (e) => movePreviewImg(project.textContent.trim()));
+    });
+
+    return () => {
+      document.removeEventListener("mousemove", handleMouseMove);
+      projectsChildren.forEach((project) => {
+        project.removeEventListener("mousemove", (e) => movePreviewImg(project.textContent.trim()));
+      });
+    };
+  }, [isInside]);
+
+  return (
+    <div className="mainPage w-full h-screen bg-white text-black relative overflow-hidden">
+      <div ref={previewRef} className="preview absolute w-[30vw] h-[15vw] overflow-hidden pointer-events-none origin-center scale-0 z-[3]">
+        <div ref={previewImgRef} className="preview-img w-full h-full pointer-events-none" style={{ backgroundImage: `url(${projectBanner})`, backgroundPosition: "0 0", backgroundSize: "cover" }}></div>
+      </div>
+      <div ref={projectsRef} className="projects w-full h-screen flex flex-col justify-center">
+        {projectList.map((item, index) => (
+          <div className="project hover:bg-black hover:text-white cursor-pointer" key={index}>
+            <h1 className='text-[6vw] hover:translate-x-[4vw] duration-500'>{item.id}</h1>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Projects;
+
+
+
+
+
+
+style={{ maskImage: `url(${maskSvg})`,maskRepeat:"no-repeat", backgroundColor: "red",maskPosition:"50%",maskSize:"400px" }}

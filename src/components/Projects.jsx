@@ -1,27 +1,44 @@
 import React from 'react'
-
+import img1 from '../assets/img1.jpg';
+import img2 from '../assets/img2.jpg';
+import img3 from '../assets/img3.jpg';
+import img4 from '../assets/img1.jpg';
+import maskSvg from '../assets/maskSvg.svg'
+import { useEffect } from 'react';
+import { useState } from 'react';
+import gsap from 'gsap';
 const Projects = () => {
-    return (
-        <div className='w-full h-screen bg-zinc-400 overflow-hidden'>
-            <div className="w-full h-screen text-[7.5vw] leading-none uppercase tracking-tighter flex flex-col justify-center">
-                <div className="project-heading">
-                <h1 className='text-[8.5vw] font-normal'>Projects</h1>
-                </div>
-                <div className="project-item border-b-[0.2vw]">
-                    <h1>Vista Hi Reff Designs</h1>
-                </div>
-                <div className="project-item border-b-[0.2vw]">
-                    <h1>Occhi Designs</h1>
-                </div>
-                <div className="project-item border-b-[0.2vw]">
-                    <h1>Registration Form</h1>
-                </div>
-                <div className="project-item border-b-[0.2vw]">
-                    <h1>Proficiency Excellence Analyzser</h1>
-                </div>
-            </div>
+  const [isHover, setIshover] = useState(false)
+  const [maskSize, setMaskSize] = useState(20)
+  useEffect(() => {
+    window.addEventListener("mousemove", (e) => {
+      gsap.to('.mask', {
+        webkitMaskPosition: `${e.x}px ${e.y}px`,
+      })
+    })
+  }, [])
+  const projectList = [
+    { id: "Vista Hi Reff Designs", image: img1 },
+    { id: "Occhi Designs", image: img2 },
+    { id: "Ecommerce Website", image: img3 },
+    { id: "Proficiency Excellence Analyzer", image: img4 },
+  ];
+  return (
+    <div className='w-full h-screen bg-zinc-900 relative'>
+      <div className="w-full h-screen">
+        <div className="mask w-full h-full justify-center flex flex-col text-[6vw] cursor-default text-black absolute" style={{ maskImage: `url(${maskSvg})`, backgroundColor: "red", maskRepeat: "no-repeat", maskSize: `${maskSize}px` }}>
+          {projectList.map((item, index) => (
+            <h1 key={index} onMouseEnter={() => { setIshover(true), setMaskSize(200) }} onMouseLeave={() => { setIshover(false), setMaskSize(20) }}>{item.id}</h1>
+          ))}
         </div>
-    )
+        <div className={`mainPage w-full h-screen flex justify-center flex-col text-[6vw] text-[#F0ECE0]`} >
+          {projectList.map((item, index) => (
+            <h1 key={index} >{item.id}</h1>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export default Projects
