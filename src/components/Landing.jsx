@@ -1,15 +1,17 @@
+import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import React, { useEffect } from "react";
+import React from "react";
+import GSAP3 from "../extras/GSAP3";
 const Landing = () => {
-  useEffect(() => {
+  useGSAP(() => {
     gsap.timeline().fromTo('.heading h1', {
       translateY: 200,
       opacity: 0,
     }, {
       translateY: 0,
       opacity: 1,
-      delay:0.3,
-      ease:"power1.out",
+      delay: 0.3,
+      ease: "power1.out",
       duration: 0.5,
     }).fromTo('.subheading h3', {
       translateY: 200,
@@ -17,12 +19,12 @@ const Landing = () => {
     }, {
       translateY: '0',
       opacity: 1,
-      ease:"power1.out",
+      ease: "power1.out",
       duration: 0.5,
     })
   }, [])
   return (
-    <div className="landing w-full h-screen bg-white relative text-black flex justify-center flex-col px-[3vw]">
+    <div className="landing w-full h-screen bg-zinc-700 relative text-black flex justify-center flex-col px-[3vw]">
       <div className="heading overflow-hidden">
         <h1 className="headName font-['Neue_Montreal'] text-[8vw] tracking-tighter">
           Sameer Sambhare
@@ -37,7 +39,7 @@ const Landing = () => {
         <li className="list-none">Scroll Down</li>
         <div className="w-[0.5vw] h-[0.5vw] bg-black rounded-full"></div>
       </button>
-      <div className="absolute bottom-[2vw] left-[3vw]">
+      <div className="absolute bottom-[8vw] left-[6vw]">
         <h2 className="text-[1.3vw] text-[#878789]">Know More About Me</h2>
       </div>
     </div>

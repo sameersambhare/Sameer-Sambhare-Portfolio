@@ -6,9 +6,10 @@ import { FaNodeJs } from "react-icons/fa";
 import gsap from 'gsap';
 import marqueeBanner from '../assets/marqueeBanner.png'
 import ScrollTrigger from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 const Overview = () => {
-    useEffect(() => {
-        gsap.registerPlugin(ScrollTrigger)
+    gsap.registerPlugin(ScrollTrigger)
+    useGSAP(() => {
         gsap.timeline({
             scrollTrigger: {
                 trigger: '.page',

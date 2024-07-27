@@ -1,10 +1,6 @@
 Congrats! You’ve reach the bottom of my page.
 Now you can go back to the top if you want to read everything again because you haven't paid enough attention the first time.
 
-
-
-
-slideshow with images ease out
 infinite scroller 
 marque 
 scroll reveal animation
