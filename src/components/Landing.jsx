@@ -24,7 +24,7 @@ const Landing = () => {
     })
   }, [])
   return (
-    <div className="landing w-full h-screen bg-zinc-700 relative text-black flex justify-center flex-col px-[3vw]">
+    <div className="landing w-full h-screen bg-white relative text-black flex justify-center flex-col px-[3vw]">
       <div className="heading overflow-hidden">
         <h1 className="headName font-['Neue_Montreal'] text-[8vw] tracking-tighter">
           Sameer Sambhare
