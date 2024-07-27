@@ -9,7 +9,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 const Projects = () => {
   const [isHover, setIshover] = useState(false)
-  const [maskSize, setMaskSize] = useState(20)
+  let maskSize = isHover ? 200 : 20;
   useGSAP(() => {
     window.addEventListener("mousemove", (e) => {
       gsap.to('.mask', {
@@ -28,7 +28,7 @@ const Projects = () => {
       <div className="w-full h-screen">
         <div className="mask w-full h-full justify-center flex flex-col text-[6vw] cursor-default text-black absolute" style={{ maskImage: `url(${maskSvg})`, backgroundColor: "red", maskRepeat: "no-repeat", maskSize: `${maskSize}px` }}>
           {projectList.map((item, index) => (
-            <h1 key={index} onMouseEnter={() => { setIshover(true), setMaskSize(200) }} onMouseLeave={() => { setIshover(false), setMaskSize(20) }}>{item.id}</h1>
+            <h1 key={index} onMouseEnter={() => { setIshover(true) }} onMouseLeave={() => { setIshover(false) }}>{item.id}</h1>
           ))}
         </div>
         <div className={`mainPage w-full h-screen flex justify-center flex-col text-[6vw] text-[#F0ECE0]`} >
