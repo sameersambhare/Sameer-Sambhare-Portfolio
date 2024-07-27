@@ -11,3 +11,6 @@ image scale eefect
 stagger text reveal
 
 string in landing page and 3d model also
+
+
+href={Resume} download="Resume"

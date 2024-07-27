@@ -15,7 +15,7 @@ const Navbar = () => {
             <Link to={item.url}>{item.id}</Link>
           </li>
         ))}
-        <a href={Resume} download="Resume" className="uppercase text-[0.91vw] tracking-tighter leading-none">Resume</a>
+        <a href="#" className="uppercase text-[0.91vw] tracking-tighter leading-none">Resume</a>
         <li className="uppercase text-[0.91vw] tracking-tighter leading-none cursor-pointer">Dark</li>
       </ul>
     </div>
