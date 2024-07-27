@@ -73,13 +73,13 @@ const Projects2 = () => {
   }, [isInside]);
 
   return (
-    <div className="mainPage w-full h-screen bg-white text-black relative overflow-hidden">
+    <div className="mainPage w-full h-screen bg-zinc-950 text-[#9D9EA7] relative overflow-hidden">
       <div ref={previewRef} className="preview absolute w-[30vw] h-[15vw] overflow-hidden pointer-events-none origin-center scale-0 z-[3]">
         <div ref={previewImgRef} className="preview-img w-full h-full pointer-events-none" style={{ backgroundImage: `url(${projectBanner})`, backgroundPosition: "0 0", backgroundSize: "cover" }}></div>
       </div>
-      <div ref={projectsRef} className="projects w-full h-screen flex flex-col justify-center">
+      <div ref={projectsRef} className="projects w-full h-screen flex flex-col justify-center gap-[0.2vw]">
         {projectList.map((item, index) => (
-          <div className="project hover:bg-black hover:text-white cursor-pointer" key={index} onClick={() => { setUrl(item.link) }}>
+          <div className="project bg-[#1D1D1F] hover:text-white text-[#9D9EA7] cursor-pointer" key={index} onClick={() => { setUrl(item.link) }}>
             <a href={url} target='main'><h1 className='text-[6vw] hover:translate-x-[4vw] duration-500'>{item.id}</h1></a>
           </div>
         ))}

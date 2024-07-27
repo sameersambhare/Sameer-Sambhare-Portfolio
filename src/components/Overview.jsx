@@ -24,7 +24,10 @@ const Overview = () => {
         })
     }, [])
     return (
-        <div className="page w-full h-screen bg-[#F0ECE0] p-[5vw] ">
+        <div className="page w-full h-screen p-[5vw]" style={{
+            background: "rgb(36,36,36)",
+            background: "linear-gradient(180deg, rgba(36,36,36,1) 50%, rgba(9,9,11,1) 100%)"
+        }}>
             <div className="outerBox w-full h-full bg-white rounded-[2.5vw] p-[1vw] overflow-x-hidden">
                 <div className="bannerBox w-full h-2/3 rounded-[1.9vw] overflow-hidden flex justify-center items-center">
                     <img data-scroll data-scroll-speed=".2" data-scroll-section src={marqueeBanner} alt="" className='w-full object-fill' />
