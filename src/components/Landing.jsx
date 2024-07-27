@@ -26,20 +26,22 @@ const Landing = () => {
   return (
     <div className="landing w-full h-screen bg-white relative text-black flex justify-center flex-col px-[3vw]">
       <div className="heading overflow-hidden">
-        <h1 className="headName font-['Neue_Montreal'] text-[8vw] tracking-tighter">
+        <h1 className="headName font-['Inter'] text-[10vw] tracking-tighter leading-none">
           Sameer Sambhare
         </h1>
       </div>
       <div className="subheading overflow-hidden">
-        <h3 className="text-[2.5vw]">
+        <h3 className="text-[3vw]">
           Junior <span className="text-red-600">Web Developer</span> at PCCOE ACM Student Club.
         </h3>
       </div>
-      <button className="border-black border-[0.01vw] mt-[2vw] w-[11.2vw] rounded-full flex items-center gap-[1vw] py-[1vw] px-[2vw]">
-        <li className="list-none">Scroll Down</li>
-        <div className="w-[0.5vw] h-[0.5vw] bg-black rounded-full"></div>
-      </button>
-      <div className="absolute bottom-[8vw] left-[6vw]">
+      <div className="w-full">
+        <button className="border-black border-[0.01vw] mt-[2vw] w-[11.2vw] rounded-full flex items-center gap-[1vw] py-[1vw] px-[2vw]">
+          <li className="list-none">Scroll Down</li>
+          <div className="w-[0.5vw] h-[0.5vw] bg-black rounded-full"></div>
+        </button>
+      </div>
+      <div className="absolute bottom-[8vw] left-[3vw]">
         <h2 className="text-[1.3vw] text-[#878789]">Know More About Me</h2>
       </div>
     </div>

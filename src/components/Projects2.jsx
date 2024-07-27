@@ -1,17 +1,14 @@
 import React, { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
-import img1 from '../assets/img1.jpg';
-import img2 from '../assets/img2.jpg';
-import img3 from '../assets/img3.jpg';
-import img4 from '../assets/img1.jpg';
 import projectBanner from '../assets/projectBanner.png';
 
-const Projects = () => {
+const Projects2 = () => {
+  const [url, setUrl] = useState()
   const projectList = [
-    { id: "Vista Hi Reff Designs", image: img1 },
-    { id: "Occhi Designs", image: img2 },
-    { id: "Ecommerce Website", image: img3 },
-    { id: "Proficiency Excellence Analyzer", image: img4 },
+    { id: "Vista Hi Reff Designs", link: "https://reef-dcoy79oyz-sameersambhares-projects.vercel.app/" },
+    { id: "Occhi Designs", link: "https://ochi-fvnst8eod-sameersambhares-projects.vercel.app/" },
+    { id: "Oneplus Clone", link: "https://oneplusindia.netlify.app/" },
+    { id: "WebverseCo", link: "https://webverseco.netlify.app/" },
   ];
 
   const projectsRef = useRef(null);
@@ -22,8 +19,8 @@ const Projects = () => {
   const bgPositionsArray = {
     "Vista Hi Reff Designs": "0 0",
     "Occhi Designs": "0 35%",
-    "Ecommerce Website": "0 61%",
-    "Proficiency Excellence Analyzer": "0 100%",
+    "Oneplus Clone": "0 64%",
+    "WebverseCo": "0 96%",
   };
 
   const scalePreview = (e) => {
@@ -82,8 +79,8 @@ const Projects = () => {
       </div>
       <div ref={projectsRef} className="projects w-full h-screen flex flex-col justify-center">
         {projectList.map((item, index) => (
-          <div className="project hover:bg-black hover:text-white cursor-pointer" key={index}>
-            <h1 className='text-[6vw] hover:translate-x-[4vw] duration-500'>{item.id}</h1>
+          <div className="project hover:bg-black hover:text-white cursor-pointer" key={index} onClick={() => { setUrl(item.link) }}>
+            <a href={url} target='main'><h1 className='text-[6vw] hover:translate-x-[4vw] duration-500'>{item.id}</h1></a>
           </div>
         ))}
       </div>
@@ -91,11 +88,4 @@ const Projects = () => {
   );
 };
 
-export default Projects;
-
-
-
-
-
-
-style={{ maskImage: `url(${maskSvg})`,maskRepeat:"no-repeat", backgroundColor: "red",maskPosition:"50%",maskSize:"400px" }}
+export default Projects2;

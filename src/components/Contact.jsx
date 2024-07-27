@@ -29,7 +29,8 @@ const Contact = () => {
   };
   return (
     <div className='w-full h-screen bg-[#0D0D11] text-white'>
-      <div className="w-full flex justify-center items-center h-screen">
+      <div className="w-full flex flex-col justify-center items-center h-screen">
+        <h1 className='text-[9vw] uppercase font-medium'>Connect with me</h1>
         <div className="flex items-center relative gap-[0.5vw]  border-[0.1vw] cursor-pointer border-[#31333C] rounded-full p-[0.5vw] hover:border-white duration-[0.7s]" onMouseEnter={() => { MoveMail() }} onMouseLeave={() => { ReverseMail() }}>
           <MdOutlineMail className='mailIcon bg-[#31333C] p-[0.3vw] rounded-full text-[3vw] absolute top-1/2 -translate-y-1/2 left-[1vw] z-[2]' />
           <a href="mailto:sameersambhare@gmail.com"><h1 className='emailTxt text-[2.5vw] pl-[4vw]'>sameersambhare@gmail.com</h1></a>
