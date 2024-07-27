@@ -4,13 +4,13 @@ import img2 from '../assets/img2.jpg';
 import img3 from '../assets/img3.jpg';
 import img4 from '../assets/img1.jpg';
 import maskSvg from '../assets/maskSvg.svg'
-import { useEffect } from 'react';
 import { useState } from 'react';
 import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 const Projects = () => {
   const [isHover, setIshover] = useState(false)
   const [maskSize, setMaskSize] = useState(20)
-  useEffect(() => {
+  useGSAP(() => {
     window.addEventListener("mousemove", (e) => {
       gsap.to('.mask', {
         webkitMaskPosition: `${e.x}px ${e.y}px`,
