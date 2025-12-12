@@ -1,6 +1,9 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import React from "react";
+import '../assets/fonts.css';
+
+
 const Landing = () => {
   useGSAP(() => {
     gsap.timeline().fromTo('.heading h1', {
@@ -48,7 +51,7 @@ const Landing = () => {
       background: "linear-gradient(90deg, rgba(9,9,11,1) 25%, rgba(36,36,36,1) 100%)"
     }}>
       <div className="heading overflow-hidden">
-        <h1 className="headName font-['Monument'] font-extralight text-[10vw] tracking-normal leading-none uppercase">
+        <h1 className="headName font-extralight text-[10vw] tracking-normal leading-none uppercase" style={{fontFamily: "Monument_Extended"}}>
           Sameer Sambhare
         </h1>
       </div>

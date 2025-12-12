@@ -1,0 +1,13 @@
+@font-face {
+    font-family: "Monument_Extended";
+    src: url('./fonts/MonumentExtended-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url('./fonts/InterVariable.ttf') format('truetype');
+    font-weight: 350;
+    font-style: normal;
+}
