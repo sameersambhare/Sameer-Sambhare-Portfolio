@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import projectBanner from '../assets/projectBanner.png';
 
 const Projects2 = () => {
-  const [url, setUrl] = useState()
   const projectList = [
     { id: "Vista Hi Reff Designs", link: "https://reef-dcoy79oyz-sameersambhares-projects.vercel.app/" },
     { id: "Occhi Designs", link: "https://ochi-fvnst8eod-sameersambhares-projects.vercel.app/" },
@@ -15,6 +14,7 @@ const Projects2 = () => {
   const previewRef = useRef(null);
   const previewImgRef = useRef(null);
   const [isInside, setIsInside] = useState(false);
+  const canHover = typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   const bgPositionsArray = {
     "Vista Hi Reff Designs": "0 0",
@@ -24,6 +24,8 @@ const Projects2 = () => {
   };
 
   const scalePreview = (e) => {
+    if (!canHover || !previewRef.current) return;
+
     const mouseInside = isMouseInsideContainer(e);
     if (mouseInside !== isInside) {
       setIsInside(mouseInside);
@@ -32,16 +34,22 @@ const Projects2 = () => {
   };
 
   const movePreview = (e) => {
+    if (!canHover || !previewRef.current) return;
+
     const previewRect = previewRef.current.getBoundingClientRect();
     previewRef.current.style.left = `${e.pageX - previewRect.width / 2}px`;
     previewRef.current.style.top = `${e.pageY - previewRect.height / 2}px`;
   };
 
   const movePreviewImg = (projectId) => {
+    if (!canHover || !previewImgRef.current) return;
+
     gsap.to(previewImgRef.current, { backgroundPosition: bgPositionsArray[projectId] || "0 0", duration: 0.4 });
   };
 
   const isMouseInsideContainer = (e) => {
+    if (!projectsRef.current) return false;
+
     const containerRect = projectsRef.current.getBoundingClientRect();
     return (
       e.pageX >= containerRect.left &&
@@ -52,6 +60,8 @@ const Projects2 = () => {
   };
 
   useEffect(() => {
+    if (!projectsRef.current || !canHover) return undefined;
+
     const handleMouseMove = (e) => {
       scalePreview(e);
       movePreview(e);
@@ -60,27 +70,31 @@ const Projects2 = () => {
     document.addEventListener("mousemove", handleMouseMove);
 
     const projectsChildren = Array.from(projectsRef.current.children);
-    projectsChildren.forEach((project) => {
-      project.addEventListener("mousemove", (e) => movePreviewImg(project.textContent.trim()));
+    const listeners = projectsChildren.map((project) => {
+      const listener = () => movePreviewImg(project.textContent.trim());
+      project.addEventListener("mousemove", listener);
+      return { project, listener };
     });
 
     return () => {
       document.removeEventListener("mousemove", handleMouseMove);
-      projectsChildren.forEach((project) => {
-        project.removeEventListener("mousemove", (e) => movePreviewImg(project.textContent.trim()));
+      listeners.forEach(({ project, listener }) => {
+        project.removeEventListener("mousemove", listener);
       });
     };
-  }, [isInside]);
+  }, [canHover, isInside]);
 
   return (
-    <div className="mainPage w-full h-screen bg-zinc-950 text-[#9D9EA7] relative overflow-hidden">
-      <div ref={previewRef} className="preview absolute w-[30vw] h-[15vw] overflow-hidden pointer-events-none origin-center scale-0 z-[3]">
-        <div ref={previewImgRef} className="preview-img w-full h-full pointer-events-none" style={{ backgroundImage: `url(${projectBanner})`, backgroundPosition: "0 0", backgroundSize: "cover" }}></div>
+    <div className="mainPage relative w-full min-h-[100svh] overflow-hidden bg-zinc-950 px-4 py-10 text-[#9D9EA7] sm:px-6">
+      <div ref={previewRef} className="preview pointer-events-none absolute z-[3] hidden h-[15vw] w-[30vw] origin-center overflow-hidden scale-0 md:block">
+        <div ref={previewImgRef} className="preview-img h-full w-full pointer-events-none" style={{ backgroundImage: `url(${projectBanner})`, backgroundPosition: "0 0", backgroundSize: "cover" }}></div>
       </div>
-      <div ref={projectsRef} className="projects w-full h-screen flex flex-col justify-center gap-[0.2vw]">
+      <div ref={projectsRef} className="projects flex min-h-[calc(100svh-5rem)] w-full flex-col justify-center gap-3 sm:gap-4">
         {projectList.map((item, index) => (
-          <div className="project bg-[#1D1D1F] hover:text-white text-[#9D9EA7] cursor-pointer" key={index} onClick={() => { setUrl(item.link) }}>
-            <a href={url} target='main'><h1 className='text-[6vw] hover:translate-x-[4vw] duration-500'>{item.id}</h1></a>
+          <div className="project cursor-pointer bg-[#1D1D1F] px-4 py-5 text-[#9D9EA7] transition-colors duration-300 hover:text-white sm:px-6 sm:py-6" key={index}>
+            <a href={item.link} target='_blank' rel="noreferrer">
+              <h1 className='text-[11vw] leading-none transition-transform duration-500 hover:translate-x-6 sm:text-[8vw] lg:text-[6vw] lg:hover:translate-x-[4vw]'>{item.id}</h1>
+            </a>
           </div>
         ))}
       </div>
